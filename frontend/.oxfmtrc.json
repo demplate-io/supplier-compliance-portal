@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "sortImports": true,
+  "sortTailwindcss": { "stylesheet": "src/app/index.css", "functions": ["cn"] },
+  "ignorePatterns": ["src/shared/api.d.ts", "playwright-report", "test-results"]
+}

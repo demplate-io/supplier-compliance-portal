@@ -1,0 +1,1741 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FairToy",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logout",
+        "operationId": "logout_api_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/toys": {
+      "get": {
+        "tags": [
+          "toys"
+        ],
+        "summary": "List Toys",
+        "operationId": "list_toys_api_toys_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToysResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/toys/{toy_id}": {
+      "get": {
+        "tags": [
+          "toys"
+        ],
+        "summary": "Get Toy",
+        "operationId": "get_toy_api_toys__toy_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "toy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Toy Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToyDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/parts/{part_id}/alternatives": {
+      "get": {
+        "tags": [
+          "parts"
+        ],
+        "summary": "Get Alternatives",
+        "operationId": "get_alternatives_api_parts__part_id__alternatives_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "part_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Part Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlternativesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/suppliers": {
+      "get": {
+        "tags": [
+          "suppliers"
+        ],
+        "summary": "List Suppliers",
+        "operationId": "list_suppliers_api_suppliers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuppliersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/suppliers/{supplier_id}/flag": {
+      "post": {
+        "tags": [
+          "suppliers"
+        ],
+        "summary": "Flag Supplier",
+        "operationId": "flag_supplier_api_suppliers__supplier_id__flag_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "supplier_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Supplier Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlagRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Flag"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "suppliers"
+        ],
+        "summary": "Clear Flag",
+        "operationId": "clear_flag_api_suppliers__supplier_id__flag_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "supplier_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Supplier Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/impact": {
+      "get": {
+        "tags": [
+          "impact"
+        ],
+        "summary": "Get Impact",
+        "operationId": "get_impact_api_impact_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/case": {
+      "get": {
+        "tags": [
+          "case"
+        ],
+        "summary": "Get Case",
+        "operationId": "get_case_api_case_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "case"
+        ],
+        "summary": "Save Case",
+        "operationId": "save_case_api_case_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseSave"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlternativesResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BomSource"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "AlternativesResponse",
+        "description": "Same part type from suppliers I already use and haven't flagged, cheapest first (max 3)."
+      },
+      "Answer": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          },
+          "suppliers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "value": {
+            "type": "string",
+            "enum": [
+              "flagged",
+              "clean",
+              "asked"
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "by",
+          "suppliers",
+          "value"
+        ],
+        "title": "Answer",
+        "description": "Which source made the stock of a part with two sources."
+      },
+      "BomLine": {
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "title": "Part Id"
+          },
+          "part_name": {
+            "type": "string",
+            "title": "Part Name"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "at_risk",
+              "affected"
+            ],
+            "title": "Status"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/BomSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "part_id",
+          "part_name",
+          "quantity",
+          "status",
+          "sources"
+        ],
+        "title": "BomLine"
+      },
+      "BomSource": {
+        "properties": {
+          "supplier": {
+            "$ref": "#/components/schemas/SupplierRef"
+          },
+          "factory": {
+            "$ref": "#/components/schemas/FactoryRef"
+          },
+          "unit_cost_usd": {
+            "type": "number",
+            "title": "Unit Cost Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier",
+          "factory",
+          "unit_cost_usd"
+        ],
+        "title": "BomSource"
+      },
+      "CaseResponse": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CaseState"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "state"
+        ],
+        "title": "CaseResponse"
+      },
+      "CaseSave": {
+        "properties": {
+          "base_version": {
+            "type": "integer",
+            "title": "Base Version"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CaseState"
+          }
+        },
+        "type": "object",
+        "required": [
+          "base_version",
+          "state"
+        ],
+        "title": "CaseSave"
+      },
+      "CaseState": {
+        "properties": {
+          "halts": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Halt"
+            },
+            "type": "object",
+            "title": "Halts",
+            "default": {}
+          },
+          "toys": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ToyCase"
+            },
+            "type": "object",
+            "title": "Toys",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "title": "CaseState"
+      },
+      "CleanSwitch": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          },
+          "suppliers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "to": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "To"
+          },
+          "moved": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "by",
+          "suppliers",
+          "summary",
+          "to"
+        ],
+        "title": "CleanSwitch",
+        "description": "No recall: the parts are ordered only from their clean second source. Then orders moved."
+      },
+      "Discontinued": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          },
+          "suppliers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "removed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "by",
+          "suppliers"
+        ],
+        "title": "Discontinued",
+        "description": "The toy is discontinued instead of re-sourced. Then its listing is removed."
+      },
+      "Error": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "Error"
+      },
+      "FactoryRef": {
+        "properties": {
+          "factory_id": {
+            "type": "string",
+            "title": "Factory Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "address_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address Line"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          }
+        },
+        "type": "object",
+        "required": [
+          "factory_id",
+          "name",
+          "address_line",
+          "city",
+          "country"
+        ],
+        "title": "FactoryRef"
+      },
+      "Finisher": {
+        "properties": {
+          "finisher_id": {
+            "type": "string",
+            "title": "Finisher Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "finisher_id",
+          "name"
+        ],
+        "title": "Finisher"
+      },
+      "Flag": {
+        "properties": {
+          "supplier_id": {
+            "type": "string",
+            "title": "Supplier Id"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "flagged_by": {
+            "type": "string",
+            "title": "Flagged By"
+          },
+          "flagged_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Flagged At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier_id",
+          "reason",
+          "flagged_by",
+          "flagged_at"
+        ],
+        "title": "Flag"
+      },
+      "FlagRequest": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "FlagRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Halt": {
+        "properties": {
+          "halted": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lifted": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "Halt",
+        "description": "One flagged supplier's order halt."
+      },
+      "ImpactResponse": {
+        "properties": {
+          "flagged_suppliers": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierRef"
+            },
+            "type": "array",
+            "title": "Flagged Suppliers"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/ImpactTotals"
+          },
+          "toys": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactToy"
+            },
+            "type": "array",
+            "title": "Toys"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flagged_suppliers",
+          "totals",
+          "toys"
+        ],
+        "title": "ImpactResponse"
+      },
+      "ImpactTotals": {
+        "properties": {
+          "toys_total": {
+            "type": "integer",
+            "title": "Toys Total"
+          },
+          "toys_affected": {
+            "type": "integer",
+            "title": "Toys Affected"
+          },
+          "toys_at_risk": {
+            "type": "integer",
+            "title": "Toys At Risk"
+          },
+          "exposure_affected_usd": {
+            "type": "number",
+            "title": "Exposure Affected Usd"
+          },
+          "exposure_at_risk_usd": {
+            "type": "number",
+            "title": "Exposure At Risk Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "toys_total",
+          "toys_affected",
+          "toys_at_risk",
+          "exposure_affected_usd",
+          "exposure_at_risk_usd"
+        ],
+        "title": "ImpactTotals"
+      },
+      "ImpactToy": {
+        "properties": {
+          "toy_id": {
+            "type": "string",
+            "title": "Toy Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "retail_price_usd": {
+            "type": "number",
+            "title": "Retail Price Usd"
+          },
+          "units_per_year": {
+            "type": "integer",
+            "title": "Units Per Year"
+          },
+          "exposure_usd": {
+            "type": "number",
+            "title": "Exposure Usd"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "at_risk",
+              "affected"
+            ],
+            "title": "Status"
+          },
+          "part_count": {
+            "type": "integer",
+            "title": "Part Count"
+          },
+          "flagged_part_count": {
+            "type": "integer",
+            "title": "Flagged Part Count"
+          },
+          "flagged_piece_count": {
+            "type": "integer",
+            "title": "Flagged Piece Count"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceStep"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "toy_id",
+          "name",
+          "retail_price_usd",
+          "units_per_year",
+          "exposure_usd",
+          "status",
+          "part_count",
+          "flagged_part_count",
+          "flagged_piece_count",
+          "trace"
+        ],
+        "title": "ImpactToy"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "LoginResponse": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "finisher": {
+            "$ref": "#/components/schemas/Finisher"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user",
+          "finisher",
+          "token"
+        ],
+        "title": "LoginResponse"
+      },
+      "MeResponse": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "finisher": {
+            "$ref": "#/components/schemas/Finisher"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user",
+          "finisher"
+        ],
+        "title": "MeResponse"
+      },
+      "NewSource": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          },
+          "suppliers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "supplier_id": {
+            "type": "string",
+            "title": "Supplier Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ordered": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "received": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "by",
+          "suppliers",
+          "key",
+          "supplier_id",
+          "label"
+        ],
+        "title": "NewSource",
+        "description": "The source chosen for one part. Then spec check, first order, delivery received."
+      },
+      "Recall": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          },
+          "suppliers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "pulled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "by",
+          "suppliers"
+        ],
+        "title": "Recall",
+        "description": "Started = retailers notified. Then stock pulled, then closed."
+      },
+      "Stamp": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "by"
+        ],
+        "title": "Stamp",
+        "description": "When a step was recorded, and by which user (username)."
+      },
+      "SupplierRef": {
+        "properties": {
+          "supplier_id": {
+            "type": "string",
+            "title": "Supplier Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "flagged": {
+            "type": "boolean",
+            "title": "Flagged"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier_id",
+          "name",
+          "flagged"
+        ],
+        "title": "SupplierRef"
+      },
+      "SupplierSummary": {
+        "properties": {
+          "supplier_id": {
+            "type": "string",
+            "title": "Supplier Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "hq_country": {
+            "type": "string",
+            "title": "Hq Country"
+          },
+          "flag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Flag"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "part_count": {
+            "type": "integer",
+            "title": "Part Count"
+          },
+          "toy_count": {
+            "type": "integer",
+            "title": "Toy Count"
+          },
+          "exposure_usd": {
+            "type": "number",
+            "title": "Exposure Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier_id",
+          "name",
+          "hq_country",
+          "flag",
+          "part_count",
+          "toy_count",
+          "exposure_usd"
+        ],
+        "title": "SupplierSummary"
+      },
+      "SuppliersResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SuppliersResponse"
+      },
+      "ToyCase": {
+        "properties": {
+          "recall": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Recall"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "answers": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Answer"
+            },
+            "type": "object",
+            "title": "Answers",
+            "default": {}
+          },
+          "alt": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Alt",
+            "default": {}
+          },
+          "sources": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/NewSource"
+            },
+            "type": "object",
+            "title": "Sources",
+            "default": {}
+          },
+          "failed": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Failed",
+            "default": {}
+          },
+          "discontinued": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Discontinued"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clean_switch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CleanSwitch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ToyCase"
+      },
+      "ToyDetail": {
+        "properties": {
+          "toy": {
+            "$ref": "#/components/schemas/ToySummary"
+          },
+          "bom": {
+            "items": {
+              "$ref": "#/components/schemas/BomLine"
+            },
+            "type": "array",
+            "title": "Bom"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceStep"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "toy",
+          "bom",
+          "trace"
+        ],
+        "title": "ToyDetail"
+      },
+      "ToySummary": {
+        "properties": {
+          "toy_id": {
+            "type": "string",
+            "title": "Toy Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "retail_price_usd": {
+            "type": "number",
+            "title": "Retail Price Usd"
+          },
+          "units_per_year": {
+            "type": "integer",
+            "title": "Units Per Year"
+          },
+          "exposure_usd": {
+            "type": "number",
+            "title": "Exposure Usd"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "at_risk",
+              "affected"
+            ],
+            "title": "Status"
+          },
+          "part_count": {
+            "type": "integer",
+            "title": "Part Count"
+          },
+          "flagged_part_count": {
+            "type": "integer",
+            "title": "Flagged Part Count"
+          },
+          "flagged_piece_count": {
+            "type": "integer",
+            "title": "Flagged Piece Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "toy_id",
+          "name",
+          "retail_price_usd",
+          "units_per_year",
+          "exposure_usd",
+          "status",
+          "part_count",
+          "flagged_part_count",
+          "flagged_piece_count"
+        ],
+        "title": "ToySummary",
+        "description": "Price, volume, exposure and status are always MY finisher's."
+      },
+      "ToysResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToySummary"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ToysResponse"
+      },
+      "TraceStep": {
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "title": "Part Id"
+          },
+          "part_name": {
+            "type": "string",
+            "title": "Part Name"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "supplier": {
+            "$ref": "#/components/schemas/SupplierRef"
+          },
+          "factory": {
+            "$ref": "#/components/schemas/FactoryRef"
+          },
+          "sole_source": {
+            "type": "boolean",
+            "title": "Sole Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "part_id",
+          "part_name",
+          "quantity",
+          "supplier",
+          "factory",
+          "sole_source"
+        ],
+        "title": "TraceStep",
+        "description": "One path toy -> part -> flagged supplier -> factory."
+      },
+      "User": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "title": "User"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

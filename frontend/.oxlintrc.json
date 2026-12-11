@@ -1,0 +1,88 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "jsx-a11y", "vitest"],
+  "categories": { "correctness": "error", "suspicious": "error", "perf": "warn" },
+  "env": { "browser": true },
+  "ignorePatterns": ["src/shared/api.d.ts", "dist", "playwright-report", "test-results"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/react-in-jsx-scope": "off",
+    // DataTable column cells are render props, not components.
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
+    // role="status" is the usual live region; <output> is for form results.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // TypeScript already checks every path returns (noImplicitReturns, exhaustive switches).
+    "typescript/consistent-return": "off",
+    "import/no-cycle": "error",
+    "no-nested-ternary": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "eqeqeq": "error",
+    "no-console": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-floating-promises": "error",
+    // A promise-returning onClick is fine: React ignores the result.
+    "typescript/no-misused-promises": ["error", { "checksVoidReturn": { "attributes": false } }],
+    "typescript/await-thenable": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/restrict-template-expressions": "error",
+    "typescript/no-explicit-any": "error",
+    "no-restricted-imports": [
+      "error",
+      { "patterns": [{ "group": ["../*"], "message": "Use the @/ alias across folders." }] }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/entities/**", "src/shared/**", "src/auth/**", "src/design-system/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              { "group": ["@/features/*", "@/app/*"], "message": "Lower layers never import features or app." },
+              { "group": ["../*"], "message": "Use the @/ alias across folders." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/design-system/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              { "group": ["@/*"], "message": "The design system is generic: it imports nothing from the app." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // display: grid can drop table semantics, so the roles are explicit.
+      "files": ["src/design-system/components/DataTable.tsx"],
+      "rules": { "jsx-a11y/no-redundant-roles": "off", "jsx-a11y/no-interactive-element-to-noninteractive-role": "off" }
+    },
+    {
+      // Thin wrappers: the caller passes the content and htmlFor.
+      "files": ["src/design-system/primitives/**"],
+      "rules": { "jsx-a11y/label-has-associated-control": "off", "jsx-a11y/heading-has-content": "off" }
+    },
+    {
+      // Helpers next to the tests that use them read better.
+      "files": ["**/*.test.ts"],
+      "rules": { "unicorn/consistent-function-scoping": "off" }
+    },
+    {
+      // Browser steps run one after another on purpose.
+      "files": ["e2e/**"],
+      "env": { "node": true },
+      "rules": { "no-await-in-loop": "off" }
+    },
+    { "files": ["*.config.ts", "*.mjs"], "env": { "node": true } }
+  ]
+}

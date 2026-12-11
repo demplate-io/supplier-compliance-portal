@@ -1,0 +1,11 @@
+{
+  "name": "fairtoy",
+  "private": true,
+  "description": "One command on macOS, Linux and Windows: npm run dev starts Postgres, the API and the web app.",
+  "scripts": {
+    "dev": "node dev.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

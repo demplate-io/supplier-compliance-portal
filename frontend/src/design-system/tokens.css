@@ -1,0 +1,158 @@
+/*
+ * FairToy design tokens: the single source of truth.
+ * Components use the Tailwind utilities mapped below (bg-primary, rounded-lg, shadow-sm, ...)
+ * or var(--name); they never hard-code a colour, radius or shadow.
+ * Palette: warm sand canvas, white cards, the logo's green as the action colour,
+ * its yellow for counts and "not sure yet", red only for flagged.
+ */
+
+:root {
+  /* Neutrals */
+  --background: #efebe2;
+  --card: #ffffff;
+  --muted: #f3f0e8;
+  --surface-sunken: #faf8f3;
+  --surface-subtle: #fbfaf6;
+  --border: #e7e2d7;
+  --border-hairline: #f1ede4;
+  --border-strong: #ddd6c8;
+  --border-hover: #c9c3b6;
+  --input: #8c877c;
+
+  /* Text (all pass 4.5:1 on card and canvas) */
+  --foreground: #1d1b17;
+  --foreground-secondary: #4f4a40;
+  --muted-foreground: #696458;
+
+  /* Brand: the logo's green, "what to do next" */
+  --primary: #13765f;
+  --primary-hover: #0f604e;
+  --primary-foreground: #ffffff;
+  --primary-subtle: #e3f1ec;
+  --primary-subtle-foreground: #0e5c4a;
+  --selected: #eef7f3;
+  --selected-border: #b9dccf;
+  --ring: #13765f;
+
+  /* The logo's orange and yellow: attention dots and count badges */
+  --accent: #ee6a3a;
+  --count: #fbe3a6;
+  --count-foreground: #6b4800;
+
+  /* Status: red is reserved for flagged, amber means "not sure yet" */
+  --destructive: #c4443b;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #fbe8e4;
+  --destructive-subtle-foreground: #a3322a;
+  --destructive-border: #f3d6d0;
+  --warning: #8f5c00;
+  --warning-dot: #e0a21a;
+  --warning-subtle: #fdf3da;
+  --warning-border: #f0d58f;
+
+  /* Inverted: toast only */
+  --inverted: #1d1b17;
+  --inverted-foreground: #ffffff;
+  --inverted-accent: #8fd8c5;
+
+  /* Overlay behind dialogs */
+  --overlay: rgb(29 27 23 / 0.4);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-input: var(--input);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-subtle-foreground: var(--primary-subtle-foreground);
+  --color-selected: var(--selected);
+  --color-selected-border: var(--selected-border);
+  --color-ring: var(--ring);
+
+  --color-accent: var(--accent);
+  --color-count: var(--count);
+  --color-count-foreground: var(--count-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+  --color-destructive-border: var(--destructive-border);
+  --color-warning: var(--warning);
+  --color-warning-dot: var(--warning-dot);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-border: var(--warning-border);
+
+  --color-inverted: var(--inverted);
+  --color-inverted-foreground: var(--inverted-foreground);
+  --color-inverted-accent: var(--inverted-accent);
+  --color-overlay: var(--overlay);
+}
+
+@theme {
+  --font-sans: Onest, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radius: inner element → panel → card */
+  --radius-sm: 10px; /* buttons, inputs, chips */
+  --radius-md: 12px; /* list rows, callouts, option cards */
+  --radius-lg: 14px; /* nested panels */
+  --radius-xl: 18px; /* panels and cards */
+  --radius-2xl: 22px; /* dialogs */
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 14px 34px -8px rgb(0 0 0 / 0.18);
+
+  /* Type scale (spacing keeps Tailwind's 4 px base) */
+  --text-title-lg: 22px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.01em;
+  --text-title-lg--font-weight: 700;
+  --text-title: 16px;
+  --text-title--line-height: 22px;
+  --text-title--font-weight: 700;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-small: 13px;
+  --text-small--line-height: 18px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-eyebrow: 11px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--letter-spacing: 0.06em;
+  --text-eyebrow--font-weight: 600;
+  --text-figure: 34px;
+  --text-figure--line-height: 36px;
+  --text-figure--font-weight: 800;
+
+  --animate-fade-up: fade-up 0.25s ease;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
